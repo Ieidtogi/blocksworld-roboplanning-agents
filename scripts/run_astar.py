@@ -41,7 +41,7 @@ def make_row(problem, agent, heuristic_name, search, check, optimal_length):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--time-limit", type=float, default=600, help="seconds per search")
-    parser.add_argument("--max-nodes", type=int, default=5_000_000)
+    parser.add_argument("--max-nodes", type=int, default=1_500_000)
     parser.add_argument("--sizes", type=int, nargs="+", default=list(range(3, 11)))
     parser.add_argument("--out", type=Path, default=Path("results/astar.csv"))
     args = parser.parse_args()
