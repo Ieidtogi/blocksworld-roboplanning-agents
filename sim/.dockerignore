@@ -1,0 +1,3 @@
+# The repo is bind-mounted at run time. Only the entrypoint goes into the build.
+*
+!docker/entrypoint.sh

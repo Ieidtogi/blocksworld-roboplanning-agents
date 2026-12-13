@@ -1,0 +1,26 @@
+# The Blocks World sim container, copied from agentic-agx-piper's docker/compose.yaml.
+# blocksworld: only the sim service (no real-arm profile); its own project, image and container names, so it never
+# touches the old repo's agx-piper-sim; it mounts this repo. Run from the repo root:
+#   AGX_UID=$(id -u) AGX_GID=$(id -g) docker compose -f sim/docker/compose.yaml up -d --build
+#   docker exec -it bw-piper-sim bash
+# The display is noVNC at http://127.0.0.1:6081 (6080 is left to the old repo's container).
+name: bw-piper
+
+services:
+  sim:
+    image: blocksworld-piper:humble
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    init: true
+    user: "${AGX_UID:-1000}:${AGX_GID:-1000}"
+    container_name: bw-piper-sim
+    environment:
+      ROS_LOCALHOST_ONLY: "1"
+      AGX_DISPLAY: ${AGX_DISPLAY:-novnc}
+      AGX_NOVNC_LISTEN: 0.0.0.0
+      DISPLAY: ":99"
+    ports:
+      - "127.0.0.1:6081:6080"
+    volumes:
+      - ../..:/workspace/blocksworld-roboplanning-agents

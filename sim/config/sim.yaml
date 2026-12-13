@@ -1,0 +1,58 @@
+# Blocks World simulation of the AgileX PiPER. Standalone: values taken from agentic-agx-piper's
+# config/config.yaml and config/sim.yaml, without its `base:` chain. Units: mm and degrees.
+# Base frame: +x forward, +y left, +z up; the arm base is the origin.
+backend: sim
+
+arm:
+  model: piper
+  move_timeout_s: 15
+  speed_percent_default: 10
+  speed_percent_min: 5
+  speed_percent_max: 30
+  gripper_timeout_s: 4
+
+models:
+  piper: {gripper_max_mm: 70, closing_axis_flange: [0, 1, 0]}
+
+# The arm stands on a 350 mm pedestal (sim.table_z_mm), so the flange works below its base.
+# Pointing straight down, its flange reaches z = -230..+230 mm at x 150-350, y +-160.
+safety:
+  flange_box_mm:
+    x: [150, 400]
+    y: [-200, 200]
+    z: [-250, 250]
+  max_step_mm: 100
+  max_rotation_deg: 15
+  max_joint_step_deg: 10
+  joint_margin_deg: 0.5
+
+# SimCamera (the gripper camera image in RViz) needs these; the intrinsics are the lab camera's.
+camera:
+  width: 1280
+  height: 720
+  intrinsics: config/gripper_intrinsics.yaml
+
+# SimWorld needs a board; it is hidden (board_present: false).
+board:
+  inner_corners: [8, 6]
+  square_mm: 23.0
+  thickness_mm: 3
+
+sim:
+  table_z_mm: -350                 # table top in the base frame (blocksworld patch to sim_world.py)
+  camera_mount: {xyz_mm: [-45, 0, -100], rpy_deg: [0, 0, -90]}
+  fingertip_mm: [0, 0, 142.5]      # closed-fingertip center in the flange frame, on the tool axis
+  board_pose: {center_mm: [314, 0], yaw_deg: 93}
+  board_present: false
+  fingers: {top_px: 610, width_px: 80, center_u: 628, px_per_mm: 4.0}
+  objects: []                      # filled in from a scene (sim/scene.py)
+  noise_sigma: 0
+  seed: 0
+  speed_mm_s: 50                   # SimArm's default speeds, used for the simulated execution time
+  speed_deg_s: 30
+  gripper_speed_mm_s: 40
+
+# Where the sim arm starts: straight down, the fingertip 345 mm above the table (the travel height).
+scan_pose:
+  xyz_mm: [250, 0, 137.5]
+  rpy_deg: [180, 0, 180]

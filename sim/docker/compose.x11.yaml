@@ -1,0 +1,11 @@
+# Overlay for the host's X server instead of noVNC:
+#   AGX_DISPLAY=x11 docker compose -f sim/docker/compose.yaml -f sim/docker/compose.x11.yaml up -d
+# Linux hosts (and WSLg). First allow your user once per login: xhost +SI:localuser:$(id -un)
+# blocksworld: copied from agentic-agx-piper; only the sim service.
+services:
+  sim:
+    environment:
+      AGX_DISPLAY: x11
+      DISPLAY: ${DISPLAY:-:0}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
